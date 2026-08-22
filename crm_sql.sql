@@ -161,6 +161,45 @@ SUM(CASE
     -- and what is the win rate and average cycle length for those vs. 
     -- complete data?
     
+    -- 13. What is the win rate, revenue, deal volume, average deal size, and average 
+    -- cycle length for each deal size band (<$1K, $1K–$5K, $5K–$10K, >$10K)?
+SELECT
+    CASE
+        WHEN sm.close_value < 1000 THEN '<$1K'
+        WHEN sm.close_value >= 1000 AND sm.close_value < 5000 THEN '$1K-$5K'
+        WHEN sm.close_value >= 5000 AND sm.close_value <= 10000 THEN '$5K-$10K'
+        ELSE '>$10K'
+    END AS deal_size_band,
+
+    SUM(CASE 
+        WHEN sm.deal_stage = 'Won' THEN 1 
+        ELSE 0 
+    END) * 100.0 / COUNT(*) AS win_rate,
+
+    SUM(CASE 
+        WHEN sm.deal_stage = 'Won' THEN sm.close_value 
+        ELSE 0 
+    END) AS revenue,
+
+    COUNT(*) AS deal_volume,
+
+    AVG(sm.close_value) AS average_deal_size,
+
+    AVG(DATEDIFF(sm.close_date, sm.engage_date)) AS average_cycle_length
+
+FROM fact_sales_master_clean AS sm
+
+GROUP BY
+    CASE
+        WHEN sm.close_value < 1000 THEN '<$1K'
+        WHEN sm.close_value >= 1000 AND sm.close_value < 5000 THEN '$1K-$5K'
+        WHEN sm.close_value >= 5000 AND sm.close_value <= 10000 THEN '$5K-$10K'
+        ELSE '>$10K'
+    END
+
+ORDER BY MIN(sm.close_value);
+    
+    
     
 
 
