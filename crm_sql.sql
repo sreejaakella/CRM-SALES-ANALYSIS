@@ -197,10 +197,86 @@ GROUP BY
         ELSE '>$10K'
     END
 
-ORDER BY MIN(sm.close_value);
-    
-    
-    
+ORDER BY MIN(sm.close_value)git status
 
+
+-- 14. What is the distribution of sales cycle lengths (bucketed by days)?
+SELECT
+    CASE
+        WHEN DATEDIFF(close_date, engage_date) <= 30 THEN '0-30 days'
+        WHEN DATEDIFF(close_date, engage_date) <= 60 THEN '31-60 days'
+        WHEN DATEDIFF(close_date, engage_date) <= 90 THEN '61-90 days'
+        WHEN DATEDIFF(close_date, engage_date) <= 120 THEN '91-120 days'
+        ELSE '121+ days'
+    END AS sales_cycle_bucket,
+    
+    COUNT(*) AS deal_count
+
+FROM fact_sales_master_clean
+
+WHERE close_date IS NOT NULL
+  AND engage_date IS NOT NULL
+
+GROUP BY sales_cycle_bucket
+ORDER BY deal_count DESC;
+
+-- 15. What is the win rate and revenue trend by quarter?
+SELECT 
+    YEAR(close_date) AS year,
+    QUARTER(close_date) AS quarter,
+
+    SUM(
+        CASE 
+            WHEN sm.deal_stage = 'Won' THEN 1 
+            ELSE 0 
+        END
+    ) * 100.0 / COUNT(*) AS win_rate
+
+FROM fact_sales_master_clean AS sm
+WHERE YEAR(close_date) IS NOT NULL
+  AND QUARTER(close_date) IS NOT NULL
+
+GROUP BY YEAR(close_date), QUARTER(close_date)
+ORDER BY year, quarter;
+    
+-- 16. How many deals are in each stage (Prospecting, Engaging, Won, Lost), and what is the average deal size per stage?
+SELECT
+    deal_stage,
+    COUNT(*) AS deal_count,
+    AVG(close_value) AS average_deal_size
+FROM fact_sales_master_clean
+GROUP BY deal_stage;
+
+-- 17. Which agents have the most open deals (Engaging + Prospecting)?
+SELECT
+    sales_agent,
+    COUNT(*) AS open_deals
+FROM fact_sales_master_clean
+WHERE deal_stage IN ('Engaging', 'Prospecting')
+GROUP BY sales_agent
+ORDER BY open_deals DESC;
+-- 
+-- 18. How many deals have missing account data, and what is the win rate and average cycle length for those vs. complete data?
+SELECT
+    CASE
+        WHEN account IS NULL THEN 'Missing Account'
+        ELSE 'Complete Account'
+    END AS account_status,
+
+    COUNT(*) AS deal_count,
+
+    SUM(CASE
+        WHEN deal_stage = 'Won' THEN 1
+        ELSE 0
+    END) * 100.0 / COUNT(*) AS win_rate,
+
+    AVG(sales_cycle_length) AS average_cycle_length
+
+FROM fact_sales_master_clean
+GROUP BY
+    CASE
+        WHEN account IS NULL THEN 'Missing Account'
+        ELSE 'Complete Account'
+    END;
 
 
