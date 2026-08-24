@@ -197,7 +197,7 @@ GROUP BY
         ELSE '>$10K'
     END
 
-ORDER BY MIN(sm.close_value)git status
+ORDER BY MIN(sm.close_value)
 
 
 -- 14. What is the distribution of sales cycle lengths (bucketed by days)?
@@ -256,27 +256,125 @@ WHERE deal_stage IN ('Engaging', 'Prospecting')
 GROUP BY sales_agent
 ORDER BY open_deals DESC;
 -- 
--- 18. How many deals have missing account data, and what is the win rate and average cycle length for those vs. complete data?
+
+-- diagnostic questions
+-- Why is Central underperforming?
+-- Which specific agents in Central have the lowest win rates?
+SELECT 
+    sm.sales_agent,
+    SUM(CASE 
+        WHEN sm.deal_stage = 'Won' THEN 1 
+        ELSE 0 
+    END) AS won,
+
+    SUM(CASE 
+        WHEN sm.deal_stage = 'Lost' THEN 1 
+        ELSE 0 
+    END) AS lost,
+
+    SUM(CASE 
+        WHEN sm.deal_stage = 'Won' THEN 1 
+        ELSE 0 
+    END) * 100.0 / COUNT(*) AS win_rate
+
+FROM fact_sales_master_clean sm
+GROUP BY sm.sales_agent;
+
+--  Does Central have a higher proportion of small deals (<$1K) compared to other regions?
+select 
+sm.regional_office,
+CASE
+        WHEN sm.close_value < 1000 THEN '<$1K'
+        WHEN sm.close_value >= 1000 AND sm.close_value < 5000 THEN '$1K-$5K'
+        WHEN sm.close_value >= 5000 AND sm.close_value <= 10000 THEN '$5K-$10K'
+        ELSE '>$10K'
+    END as deal_size,
+    count(*) as total_deals
+    from fact_sales_master_clean sm
+GROUP BY sm.regional_office,deal_size
+ORDER BY total_deals DESC;
+
+-- Is Central's underperformance consistent across all quarters, or did it decline recently?
+SELECT
+    YEAR(sm.close_date) AS year,
+    QUARTER(sm.close_date) AS quarter,
+    SUM(CASE WHEN sm.deal_stage = 'Won' THEN 1 ELSE 0 END) * 100.0 / COUNT(*) AS win_rate
+FROM fact_sales_master_clean AS sm
+WHERE sm.regional_office = 'Central'
+  AND sm.close_date IS NOT NULL
+GROUP BY YEAR(sm.close_date), QUARTER(sm.close_date)
+ORDER BY year, quarter;
+
+-- 2a) Does East have a higher proportion of $1K-$10K deals compared to other regions?
+select 
+sm.regional_office,
+case 
+ WHEN sm.close_value < 1000 THEN '<$1K'
+        WHEN sm.close_value >= 1000 AND sm.close_value < 5000 THEN '$1K-$5K'
+        WHEN sm.close_value >= 5000 AND sm.close_value <= 10000 THEN '$5K-$10K'
+        ELSE '>$10K'
+    END as deal_size,
+    count(*) as total_deals
+from fact_sales_master_clean as sm
+group by sm.regional_office,deal_size
+order by total_deals desc;
+
+--  Does East have a higher proportion of high-win products (GTX) compared to other regions?
+SELECT 
+    sm.regional_office,
+    COUNT(CASE WHEN sm.product LIKE 'GTX%' THEN 1 END) * 100.0 / COUNT(*) AS gtx_proportion
+FROM fact_sales_master_clean sm
+GROUP BY sm.regional_office
+order by gtx_proportion desc;
+
+-- PRODUCT PERFORMANCE
+-- a) Does GTX have a higher proportion of $1K-$10K deals 
+-- (the sweet spot) compared to MG and GTK?
+SELECT 
+    sm.product,
+    CASE
+        WHEN sm.close_value < 1000 THEN '<$1K'
+        WHEN sm.close_value < 5000 THEN '$1K-$5K'
+        WHEN sm.close_value <= 10000 THEN '$5K-$10K'
+        ELSE '>$10K'
+    END AS deal_size,
+    COUNT(*) AS total_deals
+FROM fact_sales_master_clean AS sm
+GROUP BY 
+    sm.product,
+    CASE
+        WHEN sm.close_value < 1000 THEN '<$1K'
+        WHEN sm.close_value < 5000 THEN '$1K-$5K'
+        WHEN sm.close_value <= 10000 THEN '$5K-$10K'
+        ELSE '>$10K'
+    END
+ORDER BY total_deals DESC; 
+
+--  Does GTX perform better in specific regions?
+select 
+sm.regional_office,
+count(*) as total_sales
+from fact_sales_master_clean as sm
+WHERE sm.product LIKE 'GTX%'
+group by sm.regional_office;
+
+--  Does GTX have a different sales cycle length compared to MG and GTK?
 SELECT
     CASE
-        WHEN account IS NULL THEN 'Missing Account'
-        ELSE 'Complete Account'
-    END AS account_status,
-
-    COUNT(*) AS deal_count,
-
-    SUM(CASE
-        WHEN deal_stage = 'Won' THEN 1
-        ELSE 0
-    END) * 100.0 / COUNT(*) AS win_rate,
-
-    AVG(sales_cycle_length) AS average_cycle_length
-
-FROM fact_sales_master_clean
+        WHEN sm.product LIKE 'GTX%' THEN 'GTX'
+        WHEN sm.product LIKE 'MG%' THEN 'MG'
+        WHEN sm.product LIKE 'GTK%' THEN 'GTK'
+    END AS product_group,
+    ROUND(AVG(DATEDIFF(sm.close_date, sm.engage_date)), 2) AS avg_sales_cycle
+FROM fact_sales_master_clean AS sm
+WHERE sm.product LIKE 'GTX%'
+   OR sm.product LIKE 'MG%'
+   OR sm.product LIKE 'GTK%'
 GROUP BY
     CASE
-        WHEN account IS NULL THEN 'Missing Account'
-        ELSE 'Complete Account'
-    END;
-
+        WHEN sm.product LIKE 'GTX%' THEN 'GTX'
+        WHEN sm.product LIKE 'MG%' THEN 'MG'
+        WHEN sm.product LIKE 'GTK%' THEN 'GTK'
+    END
+ORDER BY avg_sales_cycle DESC;
 
