@@ -378,3 +378,126 @@ GROUP BY
     END
 ORDER BY avg_sales_cycle DESC;
 
+-- 1a) Are large deals (>$10K) concentrated in specific regions?
+SELECT 
+    sm.regional_office,
+    COUNT(sm.close_value) AS large_deals
+FROM fact_sales_master_clean AS sm
+WHERE sm.close_value > 10000
+GROUP BY sm.regional_office;
+
+-- 1b) Are large deals (>$10K) associated with specific products?
+SELECT 
+    sm.product,
+    COUNT(sm.close_value) AS large_deals
+FROM fact_sales_master_clean AS sm
+WHERE sm.close_value > 10000
+GROUP BY sm.product;
+
+-- 1c) Are large deals (>$10K) concentrated with specific agents?
+SELECT 
+    sm.sales_agent,
+    COUNT(sm.close_value) AS large_deals
+FROM fact_sales_master_clean AS sm
+WHERE sm.close_value > 10000
+GROUP BY sm.sales_agent;
+
+-- 2a) Are small deals (<$1K) concentrated in specific regions?
+SELECT 
+    sm.regional_office,
+    COUNT(sm.close_value) AS small_deals
+FROM fact_sales_master_clean AS sm
+WHERE sm.close_value < 1000
+GROUP BY sm.regional_office;
+
+-- 2b) Are small deals (<$1K) associated with specific products?
+SELECT 
+    sm.product,
+    COUNT(sm.close_value) AS small_deals
+FROM fact_sales_master_clean AS sm
+WHERE sm.close_value < 1000
+GROUP BY sm.product;
+
+-- 3a) How many large deals (>$10K) were lost?
+SELECT 
+    COUNT(*) AS lost_large_deals,
+    ROUND(SUM(close_value), 2) AS total_lost_revenue
+FROM fact_sales_master_clean AS sm
+WHERE sm.close_value > 10000 
+  AND sm.deal_stage = 'Lost';
+
+-- AGENT PERFORMANCE
+-- Do underperforming agents handle more small deals (<$1K) or large deals (>$10K)?
+SELECT 
+    sm.sales_agent,
+    COUNT(CASE WHEN sm.close_value < 1000 THEN 1 END) AS small_deals,
+    COUNT(CASE WHEN sm.close_value > 10000 THEN 1 END) AS large_deals
+FROM fact_sales_master_clean AS sm
+WHERE sm.sales_agent IN ('Lajuana Vencill', 'Markita Hansen', 'Gladys Colclough', 'Marty Freudenburg', 'Niesha Huffines')
+GROUP BY sm.sales_agent;
+
+-- Do underperforming agents have longer sales cycles?
+SELECT 
+    sm.sales_agent,
+    ROUND(AVG(DATEDIFF(sm.close_date, sm.engage_date)), 2) AS avg_sales_cycle
+FROM fact_sales_master_clean AS sm
+WHERE sm.sales_agent IN ('Lajuana Vencill', 'Markita Hansen', 'Gladys Colclough', 'Marty Freudenburg', 'Niesha Huffines')
+  AND sm.deal_stage = 'Won'
+GROUP BY sm.sales_agent
+ORDER BY avg_sales_cycle DESC;
+
+-- Why does Anna Snelling have the most open deals?
+SELECT 
+    sm.sales_agent,
+    COUNT(CASE WHEN sm.deal_stage = 'Won' THEN 1 END) AS won,
+    COUNT(CASE WHEN sm.deal_stage = 'Lost' THEN 1 END) AS lost,
+    ROUND(COUNT(CASE WHEN sm.deal_stage = 'Won' THEN 1 END) * 100.0 / 
+          NULLIF(COUNT(*), 0), 2) AS win_rate
+FROM fact_sales_master_clean AS sm
+WHERE sm.sales_agent = 'Anna Snelling'
+  AND sm.deal_stage IN ('Won', 'Lost')
+GROUP BY sm.sales_agent;
+
+--  ACCOUNT SECTORS / TYPES
+ -- Why do Marketing, Software, and Entertainment sectors perform best?
+ --  Do these sectors have higher proportions of sweet spot deals ($1K-$10K)?
+ SELECT 
+  sm.sector,
+    CASE
+        WHEN sm.close_value < 1000 THEN '<$1K'
+        WHEN sm.close_value < 5000 THEN '$1K-$5K'
+        WHEN sm.close_value <= 10000 THEN '$5K-$10K'
+        ELSE '>$10K'
+    END AS deal_size,
+    COUNT(*) AS total_deals
+FROM fact_sales_master_clean AS sm
+WHERE sm.sector IN ('Marketing', 'Software', 'Entertainment')
+GROUP BY sm.sector, deal_size
+ORDER BY total_deals desc;
+
+--  Do these sectors focus more on high-win products (GTX/GTK)?
+SELECT 
+    sm.sector,
+    CASE
+        WHEN sm.product LIKE 'GTX%' THEN 'GTX'
+        WHEN sm.product LIKE 'GTK%' THEN 'GTK'
+        WHEN sm.product LIKE 'MG%' THEN 'MG'
+    END AS product_group,
+    COUNT(*) AS total_deals
+FROM fact_sales_master_clean AS sm
+WHERE sm.sector IN ('Marketing', 'Software', 'Entertainment')
+GROUP BY sm.sector, product_group
+ORDER BY total_deals desc;
+
+--  Are these sectors concentrated in specific regions?
+SELECT 
+    sm.sector,
+    sm.regional_office,
+    COUNT(*) AS total_deals
+FROM fact_sales_master_clean AS sm
+WHERE sm.sector IN ('Marketing', 'Software', 'Entertainment')
+GROUP BY sm.sector, sm.regional_office
+ORDER BY total_deals desc;
+
+-- preidctive analysis
+-- Which open deals are most likely to close
