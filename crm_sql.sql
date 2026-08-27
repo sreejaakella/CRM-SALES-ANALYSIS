@@ -499,5 +499,108 @@ WHERE sm.sector IN ('Marketing', 'Software', 'Entertainment')
 GROUP BY sm.sector, sm.regional_office
 ORDER BY total_deals desc;
 
--- preidctive analysis
--- Which open deals are most likely to close
+-- 1. Which open deals most likely to close?
+SELECT 
+    sales_agent,
+    product,
+    sector,
+    regional_office,
+    close_value,
+    deal_stage,
+    ROUND(
+        (CASE WHEN product LIKE 'GTK%' THEN 0.5372
+              WHEN product LIKE 'GTX%' THEN 0.4804
+              ELSE 0.4781 END) * 
+        (CASE WHEN sector IN ('Marketing', 'Software', 'Entertainment') THEN 1.2 ELSE 0.9 END) * 
+        (CASE WHEN close_value BETWEEN 1000 AND 10000 THEN 1.5
+              WHEN close_value > 10000 THEN 0.3
+              ELSE 0.8 END) * 100, 2
+    ) AS win_probability
+FROM fact_sales_master_clean
+WHERE deal_stage IN ('Prospecting', 'Engaging')
+ORDER BY win_probability DESC;
+
+-- 2. Which deals at high risk?
+SELECT 
+    sales_agent,
+    product,
+    sector,
+    regional_office,
+    close_value,
+    deal_stage,
+    ROUND(
+        (CASE WHEN product LIKE 'GTK%' THEN 0.5372
+              WHEN product LIKE 'GTX%' THEN 0.4804
+              ELSE 0.4781 END) * 
+        (CASE WHEN sector IN ('Marketing', 'Software', 'Entertainment') THEN 1.2 ELSE 0.9 END) * 
+        (CASE WHEN close_value BETWEEN 1000 AND 10000 THEN 1.5
+              WHEN close_value > 10000 THEN 0.3
+              ELSE 0.8 END) * 100, 2
+    ) AS win_probability
+FROM fact_sales_master_clean
+WHERE deal_stage IN ('Prospecting', 'Engaging')
+HAVING win_probability < 30
+ORDER BY win_probability ASC;
+
+-- 3. Estimated next quarter revenue
+SELECT 
+    ROUND(
+        (SELECT AVG(close_value) FROM fact_sales_master_clean WHERE deal_stage = 'Won') * 
+        COUNT(opportunity_id) * 0.4816, 2
+    ) AS estimated_revenue
+FROM fact_sales_master_clean
+WHERE deal_stage IN ('Prospecting', 'Engaging');
+
+
+-- 5. Regions growth/decline
+SELECT 
+    regional_office,
+    QUARTER(close_date) AS quarter,
+    ROUND(COUNT(CASE WHEN deal_stage = 'Won' THEN 1 END) * 100.0 / COUNT(*), 2) AS win_rate
+FROM fact_sales_master_clean
+WHERE deal_stage IN ('Won', 'Lost') AND YEAR(close_date) = 2017
+GROUP BY regional_office, QUARTER(close_date)
+ORDER BY regional_office, quarter;
+
+-- 6. Agents hit targets?
+SELECT 
+    sales_agent,
+    ROUND(COUNT(CASE WHEN deal_stage = 'Won' THEN 1 END) * 100.0 / COUNT(*), 2) AS win_rate,
+    CASE 
+        WHEN COUNT(CASE WHEN deal_stage = 'Won' THEN 1 END) * 100.0 / COUNT(*) >= 50 THEN 'On Track'
+        WHEN COUNT(CASE WHEN deal_stage = 'Won' THEN 1 END) * 100.0 / COUNT(*) >= 45 THEN 'Needs Improvement'
+        ELSE 'At Risk'
+    END AS status
+FROM fact_sales_master_clean
+WHERE deal_stage IN ('Won', 'Lost')
+GROUP BY sales_agent
+HAVING COUNT(*) >= 10
+ORDER BY win_rate DESC;
+
+-- 7. Early warning signs
+SELECT 
+    regional_office,
+    QUARTER(close_date) AS quarter,
+    ROUND(COUNT(CASE WHEN deal_stage = 'Won' THEN 1 END) * 100.0 / COUNT(*), 2) AS win_rate
+FROM fact_sales_master_clean
+WHERE deal_stage IN ('Won', 'Lost') AND YEAR(close_date) = 2017
+GROUP BY regional_office, QUARTER(close_date)
+ORDER BY regional_office, quarter;
+
+-- 8. Products at risk
+SELECT 
+    CASE 
+        WHEN product LIKE 'GTX%' THEN 'GTX'
+        WHEN product LIKE 'GTK%' THEN 'GTK'
+        ELSE 'MG'
+    END AS product_group,
+    ROUND(COUNT(CASE WHEN deal_stage = 'Won' THEN 1 END) * 100.0 / COUNT(*), 2) AS win_rate,
+    CASE 
+        WHEN COUNT(CASE WHEN deal_stage = 'Won' THEN 1 END) * 100.0 / COUNT(*) < 45 THEN 'At Risk'
+        ELSE 'Stable'
+    END AS status
+FROM fact_sales_master_clean
+WHERE deal_stage IN ('Won', 'Lost')
+GROUP BY product_group;
+
+

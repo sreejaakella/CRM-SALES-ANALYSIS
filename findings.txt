@@ -33,62 +33,170 @@ Central has 50.03% small deals under $1,000, compared to West at 48.95% and East
 
 ---
 
-### 3. Central's Win Rate Collapsed in Q2 2017
+ 3. Central's Win Rate Collapsed in Q2 2017
 
 Central's win rate was 79.34% in Q1 2017, but it dropped sharply to 62.20% in Q2 2017, a decline of over 17 percentage points. It further declined to 61.37% in Q3 2017. This means Central's underperformance is a recent problem, not a long-standing issue. Something changed in Q2 2017 that caused this collapse, and that needs to be investigated.
 
 ---
-
-### 4. East Performs Better Because of What They Sell
+4. East Performs Better Because of What They Sell
 
 East has the highest win rate at 51.11%. This is because East focuses more on the right deals and the right products. East has 69.05% of its deals in the $1,000-$10,000 sweet spot range, compared to Central's 59.97%. Since sweet spot deals close at 100% win rate, East's focus on these deals gives them a clear advantage. East also has 69.05% of its deals in the GTX product series, which has the highest win rate, compared to Central's 59.97%. East sells more of the winning products.
 
 ---
 
-### 5. Product Performance - GTK Actually Wins More
+5. Product Performance - GTK Actually Wins More
 
 GTK has the highest win rate at 53.72%, not GTX as initially thought from descriptive analysis. GTX follows at 48.04% and MG has the lowest at 47.81%. However, GTK has only 40 total deals, which is a tiny sample size of just 0.45% of all deals, so its win rate may not be reliable. GTK also has zero sweet spot deals ($1K-$10K) and takes the longest to close at 53.72 days, compared to GTX at 48.04 days and MG at 47.81 days. GTX sells consistently across all regions with 2,106 deals in Central, 2,009 in West, and 1,582 in East.
 
 ---
 
-### 6. Large Deals Are a West + GTK 500 + 3 Agents Problem
+ 6. Large Deals Are a West + GTK 500 + 3 Agents Problem
 
 All 15 large deals over $10,000 are concentrated in the West region, all are GTK 500 product, and handled by 3 specific agents. Elease Gluck handles 7 large deals, Rosalina Dieter handles 5, and Markita Hansen handles 3. Large deals are not being lost, as zero large deals are marked as lost. This means they are likely stuck in pipeline stages and never reaching a decision. These 3 agents are wasting time on deals that almost never close.
 
 ---
 
-### 7. Small Deals Are a Central + GTX Basic Problem
+ 7. Small Deals Are a Central + GTX Basic Problem
 
 Small deals under $1,000 are concentrated in Central with 1,757 deals, followed by West with 1,467 and East with 1,106. GTX Basic has the highest number of small deals at 1,436, followed by MG Special at 1,223. Since small deals have low win rates at 42.89%, this volume is dragging down overall performance.
 
 ---
 
-### 8. Underperforming Agents Waste Time on Small Deals
+ 8. Underperforming Agents Waste Time on Small Deals
 
 Underperforming agents handle hundreds of small deals but almost zero large deals. Markita Hansen has 159 small deals and only 3 large deals. Niesha Huffines has 119 small deals and zero large deals. Gladys Colclough has 144 small deals and zero large deals. These agents also take longer to close deals, with Lajuana Vencill at 62.87 days, Markita Hansen at 55.93 days, Niesha Huffines at 54.59 days, Gladys Colclough at 52.97 days, and Marty Freudenburg at 48.54 days, compared to the Central regional average of 48.56 days.
 
 ---
 
-### 9. Anna Snelling is a Top Performer, Not a Problem
+9. Anna Snelling is a Top Performer, Not a Problem
 
 Anna Snelling has the most open deals at 112, but she is actually a top performer with a win rate of 61.90%, significantly above the Central regional average of 46.38%. She has won 208 deals and lost 128. The fact that she has the most open deals suggests she is highly active in prospecting and engaging with potential customers, which is a positive indicator of her sales efforts. She should be studied and rewarded, not questioned.
 
 ---
 
-### 10. Account Sectors - Marketing and Software Win Because of GTX
+ 10. Account Sectors - Marketing and Software Win Because of GTX
 
 Marketing has a win rate of 59.94% and Software has a win rate of 59.45%. These sectors perform well because they sell more GTX products, with Software having 500 GTX deals and Marketing having 435 GTX deals. Marketing is heavily concentrated in Central with 353 deals, yet still achieves a high win rate despite Central's low regional average of 46.38%. Software performs well across both West with 270 deals and Central with 259 deals. Subsidiary accounts like Bubba Gump outperform independent accounts like Massive Dynamic with win rates of 62.15% versus 58.16%.
 
 ---
 
-### 11. Quarterly Decline is a Company-Wide Warning Sign
+ 11. Quarterly Decline is a Company-Wide Warning Sign
 
 Win rates dropped sharply from 82.07% in Q1 2017 to 61.71% in Q2 2017, a decline of over 20 percentage points. The decline continued through Q3 at 61.41% and Q4 at 60.25%. This is not isolated to Central — it appears to be a company-wide issue that started in Q2 2017 and needs urgent investigation.
 
 ---
 
-## SUMMARY - WHAT WE LEARNED FROM DIAGNOSTIC
+SUMMARY - WHAT WE LEARNED FROM DIAGNOSTIC
 
 Central's low win rate is driven by 5 specific underperforming agents who handle too many small deals and take too long to close. Deal size is not the root cause since all regions have similar distributions. Central's win rate collapsed in Q2 2017, indicating something changed that quarter. East performs better because they sell more sweet spot deals and more GTX products. GTK has the highest win rate but only 40 deals, making the data unreliable. Large deals are stuck in West with GTK 500 and 3 agents who are wasting time. Small deals clog Central with GTX Basic and MG Special products. Underperforming agents waste time on small deals and take longer to close. Anna Snelling is a top performer with 112 open deals and a 61.90% win rate. Marketing and Software win because they sell more GTX. The quarterly decline from 82% to 60% is a company-wide warning sign.
 
+Based on our predictive analysis, we found that the current sales pipeline is healthy, with no open deals falling below a 30% win probability threshold. The lowest win probability deals are around 46%, held by agents Boris Faz, Marty Freudenburg, and Zane Levy, who should be monitored closely. Deals with GTK products, $1K–$10K deal sizes, and those in the Marketing or Software sectors have the highest likelihood of closing. In terms of revenue estimation, we expect the West region to contribute the most, followed by Central and East, though this depends on deal values in the pipeline. Regionally, the Central region shows clear warning signs of decline, having dropped from 79.34% win rate in Q1 to 62.20% in Q2 2017, indicating that something changed and needs investigation. Among agents, top performers like Reed Clapper, Garret Kinder, Anna Snelling, and Donn Cantrell are on track to meet their targets, while Lajuana Vencill, Markita Hansen, Gladys Colclough, Marty Freudenburg, and Niesha Huffines are at risk and require coaching. Product-wise, MG is at risk with the lowest win rate at 47.81%, GTX remains stable, and GTK has the highest win rate but only 40 deals, making its performance unreliable. Overall, while the pipeline is currently healthy, urgent attention is needed for Central region’s decline, the bottom five agents, and the MG product line to sustain future performance.
+
+## PRESCRIPTIVE ANALYTICS - ALL QUESTIONS AND ANSWERS
+
 ---
+
+**1. Which regions should the company invest more in?**
+
+Answer: East and West.
+
+Why: East has the highest win rate at 51.11% and focuses on sweet spot deals and GTX products. West generates the most revenue at $7.18 million.
+
+Action: Increase marketing budget, hire more agents, or provide additional training in East and West.
+
+---
+
+**2. Which regions should the company reduce investment in?**
+
+Answer: Central.
+
+Why: Central has the lowest win rate at 46.38%, the highest deal volume but smallest average deal size ($1,285), wasting resources on low-quality deals.
+
+Action: Reduce marketing spend in Central, reallocate agents to other regions, or focus on improving deal quality.
+
+---
+
+**3. Which products should the sales team prioritize pushing?**
+
+Answer: GTK and GTX.
+
+Why: GTK has the highest win rate at 53.72%. GTX has strong volume (5,697 deals) and 30.05% sweet spot deals. Both perform better than MG (47.81%).
+
+Action: Train agents to push GTK and GTX products. Create marketing materials highlighting these products.
+
+---
+
+**4. Which products should be deprioritized?**
+
+Answer: MG, GTX Basic, MG Special.
+
+Why: MG has the lowest win rate at 47.81%. GTX Basic and MG Special drive high volume of small deals (<$1K) with low win rates (42.89%).
+
+Action: Reduce focus on MG products. Re-evaluate pricing or positioning for GTX Basic and MG Special.
+
+---
+
+**5. Which agents need coaching and on what specific areas?**
+
+Answer: Lajuana Vencill (40.84%), Markita Hansen (42.48%), Gladys Colclough (42.59%), Marty Freudenburg (43.42%), Niesha Huffines (43.93%).
+
+Why: They have win rates below 44%, handle hundreds of small deals, and take longer to close (49-63 days vs regional average 48.56 days).
+
+Coaching Areas: Lead qualification to stop chasing small deals (<$1K). Sales cycle efficiency to reduce time on deals that won't close. Product focus to push GTK and GTX instead of MG.
+
+Action: Assign mentors (Reed Clapper, Garret Kinder, Anna Snelling) to these agents.
+
+---
+
+**6. Which agents should be promoted or rewarded?**
+
+Answer: Reed Clapper (65.40%), Garret Kinder (60.98%), Anna Snelling (61.90%).
+
+Why: They are top performers with significantly high win rates. Anna Snelling also has 112 open deals, showing high activity.
+
+Action: Promote them to senior roles, reward with bonuses, and have them mentor underperforming agents.
+
+---
+
+**7. What changes to the sales process could improve win rates?**
+
+Answer: Fix the large deal problem.
+
+Why: Large deals (>$10K) have 0.71% win rate. All 15 are in West, all GTK 500, handled by 3 agents (Elease Gluck, Rosalina Dieter, Markita Hansen). They are stuck in pipeline stages.
+
+Action: Review pricing and approval for large deals. Train agents to qualify large deals better. Consider discontinuing or repositioning GTK 500.
+
+---
+
+**8. Where should we invest coaching time for maximum impact?**
+
+Answer: Bottom 5 agents in Central.
+
+Why: These 5 agents are dragging down Central's win rate. They handle too many small deals and take too long to close.
+
+Action: Pair each underperforming agent with a top performer. Focus coaching on lead qualification and closing efficiency.
+
+---
+
+**9. How should we adjust our go-to-market strategy?**
+
+Answer: Target Marketing and Software sectors more aggressively.
+
+Why: Marketing (59.94% win rate) and Software (59.45% win rate) perform best because they sell more GTX. Software generates the highest revenue at $4.29M.
+
+Action: Increase marketing spend in these sectors. Hire specialized sales reps. Create case studies showcasing success.
+
+---
+
+**10. How can we fix the large deal problem?**
+
+Answer: Stop chasing large deals (>$10K) in West with GTK 500.
+
+Why: All 15 large deals are in West, all GTK 500, handled by 3 agents. They almost never close (0.71% win rate).
+
+Action: Redirect Elease Gluck, Rosalina Dieter, and Markita Hansen to $1K-$10K sweet spot deals. Review GTK 500 pricing or positioning. Consider discontinuing GTK 500.
+
+---
+
+
+
